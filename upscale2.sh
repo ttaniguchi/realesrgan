@@ -97,12 +97,12 @@ for file in "${files[@]}"; do
             log_info "ファイルサイズ調整中: $(($file_size / 1024 / 1024))MB → 5MB以下"
             # ImageMagickで品質調整
             if command -v convert >/dev/null 2>&1; then
-                convert "$temp_output" -quality 85 "$output_path"
+                convert "$temp_output" -quality 80 "$output_path"
                 rm "$temp_output"
             else
                 # ImageMagickがない場合はsips（macOS標準）を使用
                 if command -v sips >/dev/null 2>&1; then
-                    sips -s format jpeg -s formatOptions 85 "$temp_output" --out "$output_path" >/dev/null 2>&1
+                    sips -s format jpeg -s formatOptions 80 "$temp_output" --out "$output_path" >/dev/null 2>&1
                     rm "$temp_output"
                 else
                     mv "$temp_output" "$output_path"
