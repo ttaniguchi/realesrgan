@@ -4,6 +4,9 @@
 # 作成日: 2024年10月3日
 # 用途: 現在ディレクトリの全画像ファイルを2倍アップスケール
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+MODEL_DIR="$SCRIPT_DIR/models"
+
 # カラー出力用の定義
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -34,6 +37,11 @@ log_info "RealESRGAN 2倍アップスケール バッチ処理を開始します
 # 必要なファイルの存在確認
 if [ ! -f "./realesrgan-ncnn-vulkan" ]; then
     log_error "realesrgan-ncnn-vulkan が見つかりません"
+    exit 1
+fi
+
+if [ ! -d "$MODEL_DIR" ]; then
+    log_error "models ディレクトリが見つかりません: $MODEL_DIR"
     exit 1
 fi
 
@@ -88,7 +96,7 @@ for file in "${files[@]}"; do
     
     # RealESRGAN実行
     temp_output="temp_${output_filename}"
-    if ./realesrgan-ncnn-vulkan -i "$file" -o "$temp_output" -n realesr-animevideov3 -s 2 -f jpg; then
+    if ./realesrgan-ncnn-vulkan -i "$file" -o "$temp_output" -m "$MODEL_DIR" -n realesr-animevideov3 -s 2 -f jpg; then
         # ファイルサイズを5MB以下に調整
         file_size=$(stat -f%z "$temp_output" 2>/dev/null || stat -c%s "$temp_output" 2>/dev/null)
         max_size=5242880  # 5MB in bytes

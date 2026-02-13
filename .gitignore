@@ -1,1 +1,10 @@
-output/*.jpg
+# Video files
+*.mp4
+
+# Image files
+*.jpg
+*.jpeg
+*.png
+
+# Temp directory
+temp/
