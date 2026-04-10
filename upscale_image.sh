@@ -121,6 +121,12 @@ for file in "${files[@]}"; do
         fi
         
         log_success "完了: $filename → $output_filename"
+        if [ -f "$output_path" ] && [ -s "$output_path" ]; then
+            rm -f -- "$file"
+            log_info "元画像を削除しました: $filename"
+        else
+            log_warning "出力を確認できないため元画像は残しました: $filename"
+        fi
         ((processed_count++))
     else
         log_error "失敗: $filename"
